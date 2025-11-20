@@ -43,12 +43,12 @@ class FavoriteCard extends StatefulWidget {
 }
 
 class _FavoriteCardState extends State<FavoriteCard> {
-  late bool isFavorite;
+  late bool isFavorite = widget.isFavorite;
 
-  @override
-  void initState() {
-    super.initState();
-    isFavorite = widget.isFavorite;
+  void setToFavorite() {
+    setState(() {
+      isFavorite = !isFavorite;
+    });
   }
 
   @override
@@ -81,11 +81,7 @@ class _FavoriteCardState extends State<FavoriteCard> {
                 ),
               ),
               IconButton(
-                onPressed: () {
-                  setState(() {
-                    isFavorite = !isFavorite;
-                  });
-                },
+                onPressed: setToFavorite,
                 icon: Icon(
                   isFavorite ? Icons.favorite : Icons.favorite_border,
                   color: isFavorite ? Colors.red : Colors.grey,
